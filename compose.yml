@@ -1,0 +1,46 @@
+#version: '3'
+services:
+  db:
+    image: mysql:latest
+    environment:
+      MYSQL_ROOT_PASSWORD: rails
+    ports:
+      - "3307:3307"
+    restart: always
+    volumes:
+      - ./mysql/db:/var/lib/mysql
+      - ./mysql-conf.d:/etc/mysql/conf.d
+    user: 0:0
+#  redis:
+##    deploy:
+##      resources:
+##        limits:
+##          cpus: "${DOCKER_REDIS_CPUS:-0}"
+#          memory: "${DOCKER_REDIS_MEMORY:-0}"
+#    build:
+#      context: .
+#      dockerfile: ./redis/Dockerfile
+##    profiles: ["redis"]
+#    restart: "${DOCKER_RESTART_POLICY:-unless-stopped}"
+#    stop_grace_period: "3s"
+#    ports:
+#      - "6382:6382"
+#    volumes:
+#      - ./redis-data:/data
+#    user: 0:0
+
+  rails:
+    build: .
+    command: bash -c "rm -f tmp/pids/server.pid && rails s -b 0.0.0.0 -p 3000"
+    environment:
+      RAILS_SERVE_STATIC_FILES: "1"
+      EDITOR: "vim"
+    volumes:
+      - .:/apps8-d2
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+#      - redis
+    tty: true
+    stdin_open: true

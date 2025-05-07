@@ -14,19 +14,20 @@ default: &default
   encoding: utf8mb4
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   username: root
-  password:
-  host: <%= ENV.fetch("DB_HOST") { "127.0.0.1" } %>
+  password: rails
+  #host: <%= ENV.fetch("DB_HOST") { "127.0.0.1" } %>
+  host: db
 
 development:
   <<: *default
-  database: sample_app_development
+  database: ecommerce_development
 
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".
 # Do not set this db to the same as development or production.
 test:
   <<: *default
-  database: sample_app_test
+  database: ecommerce_test
 
 # As with config/credentials.yml, you never want to store sensitive information,
 # like your database password, in your source code. If your source code is
@@ -51,18 +52,20 @@ test:
 production:
   primary: &primary_production
     <<: *default
-    database: sample_app_production
-    username: sample_app
-    password: <%= ENV["SAMPLE_APP_DATABASE_PASSWORD"] %>
+    database: ecommerce
+    username: root
+    #password: <%= ENV["ECOMMERCE_DATABASE_PASSWORD"] %>
+    password: rails
   cache:
     <<: *primary_production
-    database: sample_app_production_cache
+    database: ecommerce_production_cache
     migrations_paths: db/cache_migrate
   queue:
     <<: *primary_production
-    database: sample_app_production_queue
+    database: ecommerce_production_queue
     migrations_paths: db/queue_migrate
   cable:
     <<: *primary_production
-    database: sample_app_production_cable
+    database: ecommerce_production_cable
     migrations_paths: db/cable_migrate
+
